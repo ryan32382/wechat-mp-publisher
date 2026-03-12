@@ -9,8 +9,10 @@ This skill enables AI agents to publish articles to WeChat Official Accounts usi
 - AccessToken management with automatic caching and refresh
 - Media upload (images, thumbnails, videos)
 - Article draft creation and management
-- Publishing articles to followers
+- Publishing articles to followers (requires verified/service account)
 - Querying publish status and drafts
+
+> 💡 **提示**: 即使是未认证的订阅号，也可以使用本工具上传素材、创建和管理草稿。只有发布到粉丝功能需要认证账号。
 
 ## Tools
 
@@ -201,15 +203,36 @@ export WECHAT_MP_TOKEN_CACHE="~/.openclaw/.wechat_mp_token.json"
 
 ## Prerequisites
 
-1. WeChat Official Account (Service Account/认证服务号) with API access
-2. IP whitelist configured in WeChat MP Admin Portal
+### 账号类型说明
+
+本技能支持所有类型的微信公众号：
+
+| 账号类型 | 媒体上传 | 草稿管理 | 文章发布 |
+|---------|---------|---------|---------|
+| 认证服务号 | ✅ | ✅ | ✅ |
+| 认证订阅号 | ✅ | ✅ | ✅ |
+| 未认证订阅号 | ✅ | ✅ | ❌ (仅支持草稿) |
+| 测试号 | ✅ | ✅ | ✅ (仅限关注者) |
+
+> **注意**: 未认证订阅号也可以使用本工具创建和保存草稿，但无法直接发布到所有粉丝。如需发布功能，建议升级为认证服务号。
+
+### 技术要求
+
+1. 微信公众平台 API 接口权限（需在公众平台后台开启）
+2. IP 白名单配置（公众平台后台设置）
 3. Node.js >= 18
 
 ## Installation
 
 ```bash
-cd /Users/zhizi/.openclaw/workspace/agents/dev-team/projects/active/wechat-mp-publisher
+# Clone the repository
+git clone https://github.com/ryan32382/wechat-mp-publisher.git
+cd wechat-mp-publisher
+
+# Install dependencies
 npm install
+
+# Build the project
 npm run build
 ```
 
